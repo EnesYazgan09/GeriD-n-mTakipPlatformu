@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <!-- Sayfa karakter kodlaması ve görünüm ayarları -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Kocaeli Üniversitesi YZM108 Web Teknolojileri Dersi - Geri Dönüşüm Takip ve Oyunlaştırma Platformu">
+    <title>Geri Dönüşüm Takip Platformu</title>
+    <!-- Harici CSS dosyamızı bağlıyoruz -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Giriş/Kayıt Modal Ekranı -->
+    <div id="girisModali" class="modal-overlay">
+        <div class="modal-content organic-modal">
+            <span class="modal-logo">🌳</span>
+            <h2>Doğa Koruyucuları Ağına Katıl</h2>
+            <p>Atıklarını takip etmek ve doğaya katkını görmek için adını gir.</p>
+            <div class="form-group" style="margin: 20px 0;">
+                <input type="text" id="kullaniciAdiInput" class="form-input"
+                    placeholder="Kullanıcı Adın (Örn: DoğaDostuAyşe)" autocomplete="off">
+            </div>
+            <button type="button" id="girisButonu" class="submit-btn">Giriş Yap / Kayıt Ol</button>
+        </div>
+    </div>
+
+    <!-- Arka Plan Dekorasyonları (Hareketli Işıklar ve Yapraklar) -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="organic-decoration left-branch">🍃</div>
+    <div class="organic-decoration right-branch">🌿</div>
+
+    <!-- Sayfa üst başlık alanı -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <!-- Geri dönüşüm simgesi olarak Unicode karakter kullanıyoruz -->
+                <div class="logo-box">
+                    <span class="logo-icon">♻️</span>
+                </div>
+                <div class="logo-text">
+                    <div id="aktifKullaniciAlani" class="kullanici-bilgisi gizli">
+                        <span class="kullanici-avatar">🧑‍🌾</span>
+                        <span id="aktifKullaniciIsim" class="kullanici-isim">Misafir</span>
+                        <button type="button" id="cikisButonu" class="cikis-btn">Çıkış</button>
+                    </div>
+                    <h1>Geri Dönüşüm Takip Platformu</h1>
+                    <p class="subtitle">Kocaeli Üniversitesi - Yazılım Mühendisliği</p>
+                </div>
+            </div>
+            <!-- Toplam puan ve rütbe gösterge alanı -->
+            <div class="score-display">
+                <div class="score-box">
+                    <span class="score-label">Toplam Puan</span>
+                    <span id="puanGosterge" class="score-value">0</span>
+                </div>
+                <div class="rank-box">
+                    <span class="rank-label">Rütbe</span>
+                    <span id="rutbeGosterge" class="rank-value">🌱 Çaylak</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sekme (Tab) navigasyonu -->
+    <nav class="tab-navigation">
+        <div class="tab-container">
+            <button id="tabAnaSayfa" class="tab-btn tab-active" data-tab="anasayfa">🏠 Ana Sayfa</button>
+            <button id="tabKarbon" class="tab-btn" data-tab="karbon">🌍 Karbon Hesaplayıcı</button>
+            <button id="tabRehber" class="tab-btn" data-tab="rehber">📖 Atık Rehberi</button>
+            <button id="tabUpcycling" class="tab-btn" data-tab="upcycling">🎨 Kendin Yap Atölyesi</button>
+            <button id="tabTopluluk" class="tab-btn" data-tab="topluluk">🤝 Topluluk</button>
+        </div>
+    </nav>
+
+    <!-- Ana içerik alanı -->
+    <main class="main-content">
+
+        <!-- ================================================ -->
+        <!-- SEKME 1: ANA SAYFA - Atık Kaydet ve Puan Sistemi  -->
+        <!-- ================================================ -->
+        <div id="sekmeSayfaAnasayfa" class="tab-page tab-page-active">
+
+            <!-- Rozet vitrin alanı -->
+            <section class="badge-section">
+                <h2 class="section-title">🏅 Rozet Koleksiyonum</h2>
+                <div class="badge-container">
+                    <div id="rozetDogaDostu" class="badge-card badge-locked">
+                        <span class="badge-icon">🌿</span>
+                        <span class="badge-name">Doğa Dostu</span>
+                        <span class="badge-condition">50+ Puan</span>
+                    </div>
+                    <div id="rozetYesilElci" class="badge-card badge-locked">
+                        <span class="badge-icon">🌳</span>
+                        <span class="badge-name">Yeşil Elçi</span>
+                        <span class="badge-condition">100+ Puan</span>
+                    </div>
+                    <div id="rozetDogaSovalyesi" class="badge-card badge-locked">
+                        <span class="badge-icon">🛡️</span>
+                        <span class="badge-name">Doğa Şövalyesi</span>
+                        <span class="badge-condition">200+ Puan</span>
+                    </div>
+                    <div id="rozetEfsaneKoruyucu" class="badge-card badge-locked">
+                        <span class="badge-icon">👑</span>
+                        <span class="badge-name">Efsane Koruyucu</span>
+                        <span class="badge-condition">500+ Puan</span>
+                    </div>
+                    <div id="rozetIlkAdim" class="badge-card badge-locked">
+                        <span class="badge-icon">🎯</span>
+                        <span class="badge-name">İlk Adım</span>
+                        <span class="badge-condition">İlk atık kaydı</span>
+                    </div>
+                    <div id="rozetKoleksiyoncu" class="badge-card badge-locked">
+                        <span class="badge-icon">📦</span>
+                        <span class="badge-name">Koleksiyoncu</span>
+                        <span class="badge-condition">10+ atık kaydı</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Atık giriş formu bölümü -->
+            <section class="input-section">
+                <h2 class="section-title">🗑️ Atık Kaydet</h2>
+                <p class="section-description">Geri dönüştürdüğün atığın türünü ve konumunu seçerek kaydet, puan kazan!
+                </p>
+
+                <!-- Form: Atık türü ve konum seçimi -->
+                <form id="atikFormu" class="waste-form">
+                    <!-- Atık türü seçimi -->
+                    <div class="form-group">
+                        <label for="atikTuru" class="form-label">Atık Türü</label>
+                        <select id="atikTuru" class="form-select">
+                            <option value="">-- Atık Türü Seçiniz --</option>
+                            <option value="Plastik">Plastik</option>
+                            <option value="Cam">Cam</option>
+                            <option value="Pil">Pil</option>
+                            <option value="Kagit">Kağıt</option>
+                            <option value="Metal">Metal</option>
+                        </select>
+                    </div>
+
+                    <!-- Konum seçimi -->
+                    <div class="form-group">
+                        <label for="konumSecimi" class="form-label">Konum</label>
+                        <select id="konumSecimi" class="form-select">
+                            <option value="">-- Konum Seçiniz --</option>
+                            <option value="Yurt">Yurt</option>
+                            <option value="Mühendislik Fakültesi">Mühendislik Fakültesi</option>
+                            <option value="BESYÖ">BESYÖ</option>
+                            <option value="Kütüphane">Kütüphane</option>
+                            <option value="Yemekhane">Yemekhane</option>
+                            <option value="Spor Salonu">Spor Salonu</option>
+                            <option value="Kampüs Merkez">Kampüs Merkez</option>
+                            <option value="Fen Edebiyat Fakültesi">Fen Edebiyat Fakültesi</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+
+                    <!-- Fotoğraf Yükleme -->
+                    <div class="form-group">
+                        <label for="atikFotograf" class="form-label">Kanıt Fotoğrafı</label>
+                        <input type="file" id="atikFotograf" class="form-input" accept="image/*">
+                    </div>
+
+                    <!-- Kaydet butonu -->
+                    <button type="button" id="kaydetButonu" class="submit-btn">
+                        Atığı Kaydet
+                    </button>
+                </form>
+            </section>
+
+            <!-- Harita Bölümü -->
+            <section class="map-section">
+                <h2 class="section-title">📍 Geri Dönüşüm Noktaları Haritası</h2>
+                <p class="section-description">Kocaeli Üniversitesi Umuttepe Kampüsü'nde atıklarını atabileceğin en
+                    yakın geri dönüşüm kutularını bul.</p>
+                <div class="map-container">
+                    <img src="kampus_haritasi.png" alt="Umuttepe Kampüsü Geri Dönüşüm Haritası" class="map-image">
+
+                    <!-- Harita Pinleri (Kocaeli Üni Umuttepe Kroki Referansına Göre) -->
+                    <div class="map-pin pin-muhendislik" data-tooltip="Mühendislik Fakültesi A Blok">🚮</div>
+                    <div class="map-pin pin-kutuphane" data-tooltip="Kütüphane">🚮</div>
+                    <div class="map-pin pin-fenedebiyat" data-tooltip="Fen Edebiyat Fakültesi">🚮</div>
+                    <div class="map-pin pin-egitim" data-tooltip="Eğitim Fakültesi">🚮</div>
+                    <div class="map-pin pin-iletisim" data-tooltip="İletişim Fakültesi">🚮</div>
+                    <div class="map-pin pin-kultur" data-tooltip="Kültür ve Kongre Merkezi">🚮</div>
+                    <div class="map-pin pin-rektorluk" data-tooltip="Rektörlük">🚮</div>
+                </div>
+            </section>
+
+            <!-- Puan bilgilendirme bölümü -->
+            <section class="info-section">
+                <h2 class="section-title">💰 Puan Tablosu</h2>
+                <div class="points-table">
+                    <div class="point-card point-card-plastik">
+                        <span class="point-card-icon">🧴</span>
+                        <span class="point-card-type">Plastik</span>
+                        <span class="point-card-value">10 Puan</span>
+                    </div>
+                    <div class="point-card point-card-cam">
+                        <span class="point-card-icon">🍶</span>
+                        <span class="point-card-type">Cam</span>
+                        <span class="point-card-value">20 Puan</span>
+                    </div>
+                    <div class="point-card point-card-pil">
+                        <span class="point-card-icon">🔋</span>
+                        <span class="point-card-type">Pil</span>
+                        <span class="point-card-value">50 Puan</span>
+                    </div>
+                    <div class="point-card point-card-kagit">
+                        <span class="point-card-icon">📄</span>
+                        <span class="point-card-type">Kağıt</span>
+                        <span class="point-card-value">5 Puan</span>
+                    </div>
+                    <div class="point-card point-card-metal">
+                        <span class="point-card-icon">🥫</span>
+                        <span class="point-card-type">Metal</span>
+                        <span class="point-card-value">15 Puan</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kaydedilen atık listesi bölümü -->
+            <section class="list-section">
+                <h2 class="section-title">📋 Kaydedilen Atıklar</h2>
+                <!-- Atıklar dinamik olarak buraya eklenecek -->
+                <ul id="taskList" class="task-list"></ul>
+                <!-- Henüz atık yoksa gösterilecek mesaj -->
+                <p id="bosListeMesaji" class="empty-message">Henüz atık kaydedilmedi. Hadi başlayalım! 🌍</p>
+            </section>
+        </div>
+
+        <!-- ================================================ -->
+        <!-- SEKME 2: KARBON AYAK İZİ HESAPLAYICISI            -->
+        <!-- ================================================ -->
+        <div id="sekmeSayfaKarbon" class="tab-page">
+
+            <section class="karbon-section">
+                <h2 class="section-title">🌍 Karbon Ayak İzi Hesaplayıcısı</h2>
+                <p class="section-description">Günlük alışkanlıklarını girerek doğaya olan kişisel etkini ölç. Sonucu kg
+                    CO₂ cinsinden hesapla!</p>
+
+                <form id="karbonFormu" class="karbon-form">
+                    <!-- Ulaşım bölümü -->
+                    <div class="karbon-group">
+                        <h3 class="karbon-group-title">🚗 Ulaşım</h3>
+                        <div class="karbon-field">
+                            <label for="gunlukAracKm" class="form-label">Günlük araçla kaç km yol yapıyorsunuz?</label>
+                            <input type="number" id="gunlukAracKm" class="form-input" min="0" max="500" value="0">
+                        </div>
+                        <div class="karbon-field">
+                            <label for="topluTasimaSaat" class="form-label">Günlük toplu taşıma kullanımı
+                                (saat)?</label>
+                            <input type="number" id="topluTasimaSaat" class="form-input" min="0" max="24" value="0"
+                                step="0.5">
+                        </div>
+                        <div class="karbon-field">
+                            <label for="yillikUcakSayisi" class="form-label">Yılda kaç kez uçak yolculuğu
+                                yapıyorsunuz?</label>
+                            <input type="number" id="yillikUcakSayisi" class="form-input" min="0" max="100" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Enerji bölümü -->
+                    <div class="karbon-group">
+                        <h3 class="karbon-group-title">💡 Enerji Tüketimi</h3>
+                        <div class="karbon-field">
+                            <label for="aylikElektrikFatura" class="form-label">Aylık elektrik faturası (TL)?</label>
+                            <input type="number" id="aylikElektrikFatura" class="form-input" min="0" max="5000"
+                                value="0">
+                        </div>
+                        <div class="karbon-field">
+                            <label for="aylikDogalgazFatura" class="form-label">Aylık doğalgaz faturası (TL)?</label>
+                            <input type="number" id="aylikDogalgazFatura" class="form-input" min="0" max="5000"
+                                value="0">
+                        </div>
+                        <div class="karbon-field">
+                            <label for="gunlukSuTuketimi" class="form-label">Günlük ortalama duş süresi
+                                (dakika)?</label>
+                            <input type="number" id="gunlukSuTuketimi" class="form-input" min="0" max="120" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Beslenme bölümü -->
+                    <div class="karbon-group">
+                        <h3 class="karbon-group-title">🍽️ Beslenme</h3>
+                        <div class="karbon-field">
+                            <label for="beslenmeSecimi" class="form-label">Beslenme alışkanlığınız?</label>
+                            <select id="beslenmeSecimi" class="form-select">
+                                <option value="cok-etli">Çok Etli (her gün et tüketimi)</option>
+                                <option value="orta-etli">Orta (haftada 3-4 gün et)</option>
+                                <option value="az-etli">Az Etli (haftada 1-2 gün et)</option>
+                                <option value="vejeteryan">Vejetaryen</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dijital alışkanlıklar bölümü -->
+                    <div class="karbon-group">
+                        <h3 class="karbon-group-title">📱 Dijital Alışkanlıklar ve Tüketim</h3>
+                        <div class="karbon-field">
+                            <label for="gunlukEkranSaati" class="form-label">Günlük internet/ekran kullanım süresi
+                                (saat)?</label>
+                            <input type="number" id="gunlukEkranSaati" class="form-input" min="0" max="24" value="0"
+                                step="0.5">
+                        </div>
+                        <div class="karbon-field">
+                            <label for="aylikOnlineAlisveris" class="form-label">Aylık online alışveriş (kargo)
+                                sayısı?</label>
+                            <input type="number" id="aylikOnlineAlisveris" class="form-input" min="0" max="100"
+                                value="0">
+                        </div>
+                    </div>
+
+                    <button type="button" id="karbonHesaplaButonu" class="submit-btn karbon-btn">
+                        Karbon Ayak İzimi Hesapla
+                    </button>
+                </form>
+
+                <!-- Sonuç alanı -->
+                <div id="karbonSonucAlani" class="karbon-sonuc gizli">
+                    <div class="karbon-sonuc-baslik">Tahmini Yıllık Karbon Ayak İzin</div>
+                    <div id="karbonSonucDeger" class="karbon-sonuc-deger">0</div>
+                    <div class="karbon-sonuc-birim">kg CO₂ / yıl</div>
+                    <div id="karbonSonucYorum" class="karbon-sonuc-yorum"></div>
+                    <div id="karbonSonucIpucu" class="karbon-sonuc-ipucu"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================ -->
+        <!-- SEKME 3: ATIK REHBERİ VE AYRIŞTIRMA SÖZLÜĞÜ      -->
+        <!-- ================================================ -->
+        <div id="sekmeSayfaRehber" class="tab-page">
+
+            <!-- Atık arama bölümü -->
+            <section class="rehber-section">
+                <h2 class="section-title">🔍 Görsel Atık Ayrıştırma Sözlüğü</h2>
+                <p class="section-description">Hangi atık hangi kutuya atılır? Aşağıdan aratarak hızlıca öğren!</p>
+
+                <div class="arama-alani">
+                    <input type="text" id="atikAramaKutusu" class="form-input arama-input"
+                        placeholder="Atık adı yaz... (örn: pizza kutusu, pil, cam)">
+                </div>
+
+                <!-- Atık ayrıştırma tablosu -->
+                <div class="rehber-tablo-container">
+                    <table class="rehber-tablo">
+                        <thead>
+                            <tr>
+                                <th>Atık Türü</th>
+                                <th>Geri Dönüşüm Durumu</th>
+                                <th>Nasıl Hazırlanmalı?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rehberTabloGovdesi">
+                            <!-- Satırlar JS ile doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Belediye / kurum yönlendirme formu -->
+            <section class="belediye-section">
+                <h2 class="section-title">🏛️ Belediye Atık Toplama Talebi</h2>
+                <p class="section-description">E-atık veya hacimli eşyalar (eski mobilya, beyaz eşya vb.) için belediye
+                    atık toplama hizmetine hızlı talep oluştur.</p>
+
+                <form id="belediyeFormu" class="belediye-form">
+                    <div class="form-group">
+                        <label for="belediyeAtikTuru" class="form-label">Atık/Eşya Türü</label>
+                        <select id="belediyeAtikTuru" class="form-select">
+                            <option value="">-- Seçiniz --</option>
+                            <option value="Beyaz Eşya">Beyaz Eşya (Buzdolabı, Çamaşır Makinesi vb.)</option>
+                            <option value="Mobilya">Mobilya (Koltuk, Dolap, Masa vb.)</option>
+                            <option value="Elektronik Atık">Elektronik Atık (Bilgisayar, TV, Telefon vb.)</option>
+                            <option value="İnşaat Atığı">İnşaat Atığı (Moloz, Boya Kovası vb.)</option>
+                            <option value="Diğer">Diğer Hacimli Eşya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="belediyeAdres" class="form-label">Adres / Konum Bilgisi</label>
+                        <input type="text" id="belediyeAdres" class="form-input" placeholder="Adresinizi yazınız...">
+                    </div>
+                    <div class="form-group">
+                        <label for="belediyeNot" class="form-label">Ek Not (isteğe bağlı)</label>
+                        <input type="text" id="belediyeNot" class="form-input"
+                            placeholder="Eklemek istediğiniz bir not var mı?">
+                    </div>
+                    <button type="button" id="belediyeGonderButonu" class="submit-btn">Talep Oluştur</button>
+                </form>
+                <div id="belediyeSonucMesaji" class="gizli"></div>
+            </section>
+        </div>
+
+        <!-- ================================================ -->
+        <!-- SEKME 4: KENDİN YAP ATÖLYESİ                     -->
+        <!-- ================================================ -->
+        <div id="sekmeSayfaUpcycling" class="tab-page">
+
+            <section class="upcycling-section">
+                <h2 class="section-title">🎨 Kendin Yap Atölyesi</h2>
+                <p class="section-description">Eski eşyaları çöpe atmak yerine onlara yeni bir hayat ver! İşte evde
+                    kolayca yapabileceğin Kendin Yap projeleri:</p>
+
+                <div class="upcycling-grid">
+                    <!-- Proje 1 -->
+                    <div class="upcycling-card">
+                        <div class="upcycling-card-header upcycling-header-cam">
+                            <span class="upcycling-emoji">🍶</span>
+                        </div>
+                        <div class="upcycling-card-body">
+                            <h3 class="upcycling-card-title">Cam Şişeden Mumluk</h3>
+                            <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Eski cam şişe, ip, mum, boya
+                            </p>
+                            <ul class="upcycling-adimlar">
+                                <li>Cam şişeyi iyice yıkayıp kurulayın.</li>
+                                <li>Dış yüzeyini akrilik boya ile boyayın.</li>
+                                <li>Boyandıktan sonra üzerine ip sararak rustic görünüm verin.</li>
+                                <li>İçine küçük bir mum yerleştirip atmosferik bir mumluk elde edin!</li>
+                            </ul>
+                            <span class="upcycling-zorluk zorluk-kolay">Kolay</span>
+                        </div>
+                    </div>
+
+                    <!-- Proje 2 -->
+                    <div class="upcycling-card">
+                        <div class="upcycling-card-header upcycling-header-kiyafet">
+                            <span class="upcycling-emoji">👕</span>
+                        </div>
+                        <div class="upcycling-card-body">
+                            <h3 class="upcycling-card-title">Eski Tişörtten Çanta</h3>
+                            <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Eski tişört, makas</p>
+                            <ul class="upcycling-adimlar">
+                                <li>Tişörtün kollarını ve yaka kısmını kesin.</li>
+                                <li>Alt kısmını 10 cm aralıklarla şerit şerit kesin.</li>
+                                <li>Şeritleri karşılıklı olarak düğümleyin.</li>
+                                <li>Dikişsiz, pratik bir alışveriş çantanız hazır!</li>
+                            </ul>
+                            <span class="upcycling-zorluk zorluk-kolay">Kolay</span>
+                        </div>
+                    </div>
+
+                    <!-- Proje 3 -->
+                    <div class="upcycling-card">
+                        <div class="upcycling-card-header upcycling-header-palet">
+                            <span class="upcycling-emoji">🪵</span>
+                        </div>
+                        <div class="upcycling-card-body">
+                            <h3 class="upcycling-card-title">Ahşap Paletten Raf</h3>
+                            <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Eski ahşap palet, zımpara,
+                                vernik, vida</p>
+                            <ul class="upcycling-adimlar">
+                                <li>Paleti zımpara ile düzleştirin.</li>
+                                <li>İstediğiniz boyuta göre kesin veya bütün bırakın.</li>
+                                <li>Vernik veya boya ile kaplayın.</li>
+                                <li>Duvara vidalarla monte edin. Şık bir kitaplık hazır!</li>
+                            </ul>
+                            <span class="upcycling-zorluk zorluk-orta">Orta</span>
+                        </div>
+                    </div>
+
+                    <!-- Proje 4 -->
+                    <div class="upcycling-card">
+                        <div class="upcycling-card-header upcycling-header-plastik">
+                            <span class="upcycling-emoji">🧴</span>
+                        </div>
+                        <div class="upcycling-card-body">
+                            <h3 class="upcycling-card-title">Pet Şişeden Saksı</h3>
+                            <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Pet şişe, bıçak, boya,
+                                toprak, tohum</p>
+                            <ul class="upcycling-adimlar">
+                                <li>Pet şişenin üst kısmını kesin.</li>
+                                <li>Alt kısmını dış yüzeyden boyayarak süsleyin.</li>
+                                <li>Tabanına birkaç küçük delik açın (drenaj için).</li>
+                                <li>İçine toprak koyup çiçek tohumu ekin!</li>
+                            </ul>
+                            <span class="upcycling-zorluk zorluk-kolay">Kolay</span>
+                        </div>
+                        <!-- Proje 5 -->
+                        <div class="upcycling-card">
+                            <div class="upcycling-card-header upcycling-header-kagit">
+                                <span class="upcycling-emoji">📰</span>
+                            </div>
+                            <div class="upcycling-card-body">
+                                <h3 class="upcycling-card-title">Gazete Kağıdından Sepet</h3>
+                                <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Eski gazeteler,
+                                    yapıştırıcı, makas</p>
+                                <ul class="upcycling-adimlar">
+                                    <li>Gazete sayfalarını çapraz şekilde ince rulo yapın.</li>
+                                    <li>Ruloların uçlarını yapıştırıcıyla sabitleyin.</li>
+                                    <li>Bir taban oluşturup ruloları örerek yukarı doğru sepet şekli verin.</li>
+                                    <li>Dilerseniz boya ile renklendirip kullanışlı bir ekmek sepeti yapın!</li>
+                                </ul>
+                                <span class="upcycling-zorluk zorluk-orta">Orta</span>
+                            </div>
+                        </div>
+
+                        <!-- Proje 6 -->
+                        <div class="upcycling-card">
+                            <div class="upcycling-card-header upcycling-header-kiyafet">
+                                <span class="upcycling-emoji">👖</span>
+                            </div>
+                            <div class="upcycling-card-body">
+                                <h3 class="upcycling-card-title">Eski Kottan Duvar Organizeri</h3>
+                                <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Eski kot pantolon, makas,
+                                    iğne-iplik veya yapıştırıcı, askı</p>
+                                <ul class="upcycling-adimlar">
+                                    <li>Kot pantolonun cep kısımlarını dikkatli şekilde kesin.</li>
+                                    <li>Cepleri bir kumaş veya karton zemin üzerine dikin/yapıştırın.</li>
+                                    <li>Zemini bir askıya monte edin.</li>
+                                    <li>Kalemleri, notları ve küçük eşyaları düzenlemek için duvara asın!</li>
+                                </ul>
+                                <span class="upcycling-zorluk zorluk-kolay">Kolay</span>
+                            </div>
+                        </div>
+
+                        <!-- Proje 7 -->
+                        <div class="upcycling-card">
+                            <div class="upcycling-card-header upcycling-header-cam">
+                                <span class="upcycling-emoji">🫙</span>
+                            </div>
+                            <div class="upcycling-card-body">
+                                <h3 class="upcycling-card-title">Kavanoz Kapağından Bardak Altlığı</h3>
+                                <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Eski kavanoz kapakları,
+                                    mantar, keçe, yapıştırıcı</p>
+                                <ul class="upcycling-adimlar">
+                                    <li>Kavanoz kapaklarını temizleyip boyayın.</li>
+                                    <li>Kapağın iç kısmına mantar veya keçe yapıştırın.</li>
+                                    <li>Üzerine sticker, kumaş parçası veya boya ile desen ekleyin.</li>
+                                    <li>Hem şık hem pratik bardak altlıkları hazır!</li>
+                                </ul>
+                                <span class="upcycling-zorluk zorluk-kolay">Kolay</span>
+                            </div>
+                        </div>
+
+                        <!-- Proje 8 -->
+                        <div class="upcycling-card">
+                            <div class="upcycling-card-header upcycling-header-palet">
+                                <span class="upcycling-emoji">🥫</span>
+                            </div>
+                            <div class="upcycling-card-body">
+                                <h3 class="upcycling-card-title">Konserve Kutusundan Kalemlik</h3>
+                                <p class="upcycling-card-malzeme"><strong>Malzemeler:</strong> Boş konserve kutusu,
+                                    zımpara, boya, keçe</p>
+                                <ul class="upcycling-adimlar">
+                                    <li>Konserve kutusunun keskin kenarlarını zımpara ile düzleştirin.</li>
+                                    <li>Dış yüzeyini istenilen renkte boyayın.</li>
+                                    <li>Tabana keçe yapıştırarak masayı çizmesini önleyin.</li>
+                                    <li>Kalem, makas ve kırtasiye malzemelerinizi düzenleyin!</li>
+                                </ul>
+                                <span class="upcycling-zorluk zorluk-kolay">Kolay</span>
+                            </div>
+                        </div>
+                    </div>
+            </section>
+        </div>
+
+        <!-- ================================================ -->
+        <!-- SEKME 5: TOPLULUK - Etkinlik Takvimi & Takas      -->
+        <!-- ================================================ -->
+        <div id="sekmeSayfaTopluluk" class="tab-page">
+
+            <!-- Çevre Etkinlikleri Takvimi -->
+            <section class="etkinlik-section">
+                <h2 class="section-title">📅 Çevre Etkinlikleri Takvimi</h2>
+                <p class="section-description">Yakın çevrende gerçekleşecek çevre etkinliklerini takip et ve katıl!</p>
+
+                <div class="etkinlik-grid">
+                    <div class="etkinlik-card">
+                        <div class="etkinlik-tarih">
+                            <span class="etkinlik-gun">15</span>
+                            <span class="etkinlik-ay">HAZ</span>
+                        </div>
+                        <div class="etkinlik-bilgi">
+                            <h3 class="etkinlik-baslik">🌳 Ağaç Dikme Etkinliği</h3>
+                            <p class="etkinlik-yer">📍 Kampüs Yeşil Alan</p>
+                            <p class="etkinlik-saat">🕐 10:00 - 14:00</p>
+                            <span class="etkinlik-etiket etiket-acik">Katılıma Açık</span>
+                        </div>
+                    </div>
+
+                    <div class="etkinlik-card">
+                        <div class="etkinlik-tarih">
+                            <span class="etkinlik-gun">22</span>
+                            <span class="etkinlik-ay">HAZ</span>
+                        </div>
+                        <div class="etkinlik-bilgi">
+                            <h3 class="etkinlik-baslik">🏖️ Sahil Temizleme Günü</h3>
+                            <p class="etkinlik-yer">📍 Kocaeli Sahil Bandı</p>
+                            <p class="etkinlik-saat">🕐 09:00 - 13:00</p>
+                            <span class="etkinlik-etiket etiket-acik">Katılıma Açık</span>
+                        </div>
+                    </div>
+
+                    <div class="etkinlik-card">
+                        <div class="etkinlik-tarih">
+                            <span class="etkinlik-gun">28</span>
+                            <span class="etkinlik-ay">HAZ</span>
+                        </div>
+                        <div class="etkinlik-bilgi">
+                            <h3 class="etkinlik-baslik">📢 Sürdürülebilirlik Semineri</h3>
+                            <p class="etkinlik-yer">📍 Mühendislik Fakültesi Konferans Salonu</p>
+                            <p class="etkinlik-saat">🕐 14:00 - 16:00</p>
+                            <span class="etkinlik-etiket etiket-acik">Katılıma Açık</span>
+                        </div>
+                    </div>
+
+                    <div class="etkinlik-card">
+                        <div class="etkinlik-tarih">
+                            <span class="etkinlik-gun">05</span>
+                            <span class="etkinlik-ay">TEM</span>
+                        </div>
+                        <div class="etkinlik-bilgi">
+                            <h3 class="etkinlik-baslik">♻️ Geri Dönüşüm Festivali</h3>
+                            <p class="etkinlik-yer">📍 Kampüs Merkez Meydan</p>
+                            <p class="etkinlik-saat">🕐 10:00 - 18:00</p>
+                            <span class="etkinlik-etiket etiket-yaklasan">Yakında</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eşya Takas / İkinci El Panosu -->
+            <section class="takas-section">
+                <h2 class="section-title">🔄 Eşya Takas Panosu - Atma, Paylaş!</h2>
+                <p class="section-description">Artık kullanmadığın ama sağlam olan eşyalarını buraya ekle, başkalarına
+                    ücretsiz ver veya takas et!</p>
+
+                <!-- Eşya ekleme formu -->
+                <form id="takasFormu" class="takas-form">
+                    <div class="form-group">
+                        <label for="takasEsyaAdi" class="form-label">Eşya Adı</label>
+                        <input type="text" id="takasEsyaAdi" class="form-input"
+                            placeholder="Örn: Masa lambası, ders kitabı...">
+                    </div>
+                    <div class="form-group">
+                        <label for="takasKategori" class="form-label">Kategori</label>
+                        <select id="takasKategori" class="form-select">
+                            <option value="">-- Seçiniz --</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Mobilya">Mobilya</option>
+                            <option value="Kitap">Kitap / Kırtasiye</option>
+                            <option value="Giyim">Giyim</option>
+                            <option value="Mutfak">Mutfak Eşyası</option>
+                            <option value="Diger">Diğer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="takasDurum" class="form-label">Durum</label>
+                        <select id="takasDurum" class="form-select">
+                            <option value="Ücretsiz">Ücretsiz Verilecek</option>
+                            <option value="Takas">Takasa Açık</option>
+                        </select>
+                    </div>
+                    <button type="button" id="takasEkleButonu" class="submit-btn">İlan Ekle</button>
+                </form>
+
+                <!-- Takas panosu listesi -->
+                <div id="takasPanosu" class="takas-panosu">
+                    <!-- Varsayılan örnek ilanlar -->
+                    <div class="takas-ilan">
+                        <div class="takas-ilan-ust">
+                            <span class="takas-ilan-kategori">📚 Kitap</span>
+                            <span class="takas-ilan-durum durum-ucretsiz">Ücretsiz</span>
+                        </div>
+                        <h4 class="takas-ilan-baslik">Calculus Ders Kitabı</h4>
+                        <p class="takas-ilan-tarih">📅 2 Haziran 2026</p>
+                    </div>
+                    <div class="takas-ilan">
+                        <div class="takas-ilan-ust">
+                            <span class="takas-ilan-kategori">💡 Elektronik</span>
+                            <span class="takas-ilan-durum durum-takas">Takas</span>
+                        </div>
+                        <h4 class="takas-ilan-baslik">USB Masa Fanı</h4>
+                        <p class="takas-ilan-tarih">📅 1 Haziran 2026</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Sayfa alt bilgi alanı -->
+    <footer class="site-footer">
+        <p>YZM108 Web Teknolojileri Dersi - Dönem Sonu Projesi</p>
+        <p>Kocaeli Üniversitesi © 2026</p>
+    </footer>
+
+    <!-- Harici JavaScript dosyamızı bağlıyoruz -->
+    <script src="script.js"></script>
+</body>
+
+</html>
