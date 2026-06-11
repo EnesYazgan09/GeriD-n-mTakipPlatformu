@@ -1,0 +1,1698 @@
+/* ============================================= */
+/* Universal Selector ile sıfırlama              */
+/* Tüm elemanların varsayılan margin ve           */
+/* padding değerlerini kaldırıyoruz               */
+/* ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================= */
+/* Kök değişkenler (CSS Custom Properties)        */
+/* Organik tema: zeytin yeşili, toprak            */
+/* kahverengisi, taş grisi, bej, yosun tonları    */
+/* ============================================= */
+:root {
+    /* Ana renkler - organik doğal tonlar */
+    --primary-color: #4a5d23;
+    --primary-light: #6b7f3a;
+    --primary-dark: #3a4a1c;
+    --secondary-color: #8b6914;
+    --secondary-light: #c49b2a;
+    --secondary-dark: #6e5310;
+
+    /* Organik yeşil tonları */
+    --olive-green: #6b7f3a;
+    --moss-green: #5a6e2e;
+    --forest-green: #2d5016;
+
+    /* Toprak ve doğa tonları */
+    --earth-brown: #7a5c3e;
+    --stone-gray: #8d8b83;
+    --warm-beige: #f5f0e1;
+    --light-cream: #faf8f0;
+    --linen-white: #fefcf3;
+
+    /* Arka plan renkleri */
+    --background-color: #f3efe4;
+    --card-background: rgba(254, 252, 243, 0.75);
+    --glass-blur: blur(15px);
+    --header-gradient-start: #3a4a1c;
+    --header-gradient-end: #6b7f3a;
+
+    /* Metin renkleri */
+    --text-color: #3e3a33;
+    --text-light: #7a7568;
+    --text-white: #fefcf3;
+
+    /* Durum renkleri */
+    --success-color: #5a6e2e;
+    --warning-color: #c49b2a;
+    --danger-color: #a0422a;
+
+    /* Gölge ve kenar yuvarlaklığı */
+    --shadow-light: 0 2px 8px rgba(62, 58, 51, 0.08);
+    --shadow-medium: 0 4px 16px rgba(62, 58, 51, 0.12);
+    --shadow-heavy: 0 8px 32px rgba(62, 58, 51, 0.18);
+    --border-radius: 12px;
+    --border-radius-small: 8px;
+
+    /* Geçiş süresi */
+    --transition-speed: 0.3s;
+}
+
+/* ============================================= */
+/* Genel gövde (body) stilleri                    */
+/* Keten/geri dönüştürülmüş kağıt dokusu hissi   */
+/* ============================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    /* Hafif keten doku hissi veren arka plan */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(139, 131, 115, 0.03) 2px,
+            rgba(139, 131, 115, 0.03) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(139, 131, 115, 0.02) 2px,
+            rgba(139, 131, 115, 0.02) 4px
+        );
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    /* Flexbox ile dikey yerleşim sağlıyoruz */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================= */
+/* Üst başlık (header) alanı stilleri             */
+/* ============================================= */
+.site-header {
+    background: linear-gradient(135deg, var(--header-gradient-start), var(--header-gradient-end));
+    color: var(--text-white);
+    padding: 20px 30px;
+    box-shadow: var(--shadow-medium);
+    /* Yaprak deseni veren hafif overlay */
+    background-image:
+        linear-gradient(135deg, var(--header-gradient-start), var(--header-gradient-end)),
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(255, 255, 255, 0.02) 20px,
+            rgba(255, 255, 255, 0.02) 40px
+        );
+}
+
+/* Header içindeki kapsayıcı - yatay yerleşim */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Logo ve başlık alanı */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Geri dönüşüm ikonu kapsayıcı kare */
+.logo-box {
+    background: rgba(255, 255, 255, 0.4);
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px; /* Köşeleri hafif yuvarlatılmış kare */
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+/* Geri dönüşüm ikonu */
+.logo-icon {
+    font-size: 2.5rem;
+    /* Kare sabit durur, içindeki oklar döner */
+    animation: dondurme-animasyonu 6s linear infinite;
+}
+
+/* Logo ikonunun dönme animasyonu */
+@keyframes dondurme-animasyonu {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Logo metin alanı */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ana başlık stili */
+.logo-text h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Alt başlık stili */
+.subtitle {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    font-weight: 300;
+}
+
+/* Puan gösterge kutusu */
+.score-display {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Puan ve rütbe kutuları - ortak stiller */
+.score-box,
+.rank-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px 20px;
+    border-radius: var(--border-radius-small);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    min-width: 120px;
+    transition: transform var(--transition-speed);
+}
+
+/* Kutuların üzerine gelindiğinde büyüme efekti */
+.score-box:hover,
+.rank-box:hover {
+    transform: scale(1.05);
+}
+
+/* Puan ve rütbe etiket metinleri */
+.score-label,
+.rank-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* Puan değeri stili */
+.score-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Rütbe değeri stili */
+.rank-value {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ============================================= */
+/* Sekme (Tab) navigasyonu stilleri                */
+/* ============================================= */
+.tab-navigation {
+    background: var(--card-background);
+    border-bottom: 2px solid rgba(106, 127, 58, 0.2);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+/* Tab butonları kapsayıcısı */
+.tab-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+    gap: 0;
+}
+
+/* Her bir tab butonu */
+.tab-btn {
+    padding: 14px 22px;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-speed);
+    border-bottom: 3px solid transparent;
+    flex: 1;
+    text-align: center;
+}
+
+/* Tab üzerine gelindiğinde */
+.tab-btn:hover {
+    color: var(--primary-color);
+    background: rgba(106, 127, 58, 0.06);
+}
+
+/* Aktif tab butonu */
+.tab-active {
+    color: var(--primary-color);
+    font-weight: 700;
+    border-bottom-color: var(--primary-color);
+    background: rgba(106, 127, 58, 0.08);
+}
+
+/* ============================================= */
+/* Tab sayfa gizleme/gösterme                     */
+/* ============================================= */
+.tab-page {
+    display: none;
+    /* Sayfa açılırken fade-in animasyonu */
+    animation: sayfa-acilma 0.4s ease-out;
+}
+
+/* Aktif tab sayfası */
+.tab-page-active {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Sayfa açılma animasyonu */
+@keyframes sayfa-acilma {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================= */
+/* Ana içerik alanı stilleri                      */
+/* ============================================= */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    width: 100%;
+    /* İçerik alanının büyüyerek footer'ı alta itmesini sağlıyoruz */
+    flex: 1;
+}
+
+/* ============================================= */
+/* Bölüm başlıkları için ortak stiller            */
+/* ============================================= */
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--olive-green);
+    display: inline-block;
+}
+
+/* Bölüm açıklama metni */
+.section-description {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/* ============================================= */
+/* ROZET SİSTEMİ stilleri                         */
+/* ============================================= */
+.badge-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Rozet kartları kapsayıcısı */
+.badge-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Her bir rozet kartı */
+.badge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 15px;
+    border-radius: var(--border-radius);
+    flex: 1;
+    min-width: 130px;
+    border: 2px solid #d9d4c5;
+    transition: all var(--transition-speed);
+    text-align: center;
+}
+
+/* Kilitli rozet - soluk görünüm */
+.badge-locked {
+    background: linear-gradient(135deg, #ede9df, #ddd8cc);
+    opacity: 0.55;
+    filter: grayscale(80%);
+}
+
+/* Açılmış rozet - parlak ve renkli */
+.badge-unlocked {
+    background: linear-gradient(135deg, #f0ead2, #e6dfc0);
+    border-color: var(--olive-green);
+    opacity: 1;
+    filter: grayscale(0%);
+    box-shadow: 0 0 15px rgba(106, 127, 58, 0.25);
+    animation: rozet-parlama 0.6s ease-out;
+}
+
+/* Rozet açılma animasyonu */
+@keyframes rozet-parlama {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Rozet ikonu */
+.badge-icon {
+    font-size: 2rem;
+}
+
+/* Rozet adı */
+.badge-name {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--primary-dark);
+}
+
+/* Rozet koşulu */
+.badge-condition {
+    font-size: 0.7rem;
+    color: var(--text-light);
+}
+
+/* ============================================= */
+/* Atık giriş formu bölümü stilleri               */
+/* ============================================= */
+.input-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+    transition: box-shadow var(--transition-speed);
+}
+
+/* Kart üzerine gelindiğinde gölge artışı */
+.input-section:hover {
+    box-shadow: var(--shadow-medium);
+}
+
+/* Form alanı düzeni - Flexbox ile yatay */
+.waste-form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+/* Her form elemanı grubu */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Form etiketleri */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Select (açılır menü) stilleri */
+.form-select {
+    padding: 12px 16px;
+    border: 2px solid #d4cebf;
+    border-radius: var(--border-radius-small);
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: var(--linen-white);
+    cursor: pointer;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    appearance: none;
+    /* Özel ok ikonu */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5d23' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+}
+
+/* Select odaklandığında (focus) kenarlık rengi */
+.form-select:focus {
+    outline: none;
+    border-color: var(--olive-green);
+    box-shadow: 0 0 0 3px rgba(106, 127, 58, 0.2);
+}
+
+/* Text input stilleri */
+.form-input {
+    padding: 12px 16px;
+    border: 2px solid #d4cebf;
+    border-radius: var(--border-radius-small);
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: var(--linen-white);
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    width: 100%;
+}
+
+/* Text input odaklandığında */
+.form-input:focus {
+    outline: none;
+    border-color: var(--olive-green);
+    box-shadow: 0 0 0 3px rgba(106, 127, 58, 0.2);
+}
+
+/* Kaydet butonu stili */
+.submit-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, var(--olive-green), var(--moss-green));
+    color: var(--text-white);
+    border: none;
+    border-radius: var(--border-radius-small);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    white-space: nowrap;
+}
+
+/* Kaydet butonuna gelindiğinde */
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(106, 127, 58, 0.4);
+}
+
+/* Butona basıldığında */
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================= */
+/* Puan tablosu bölümü stilleri                   */
+/* ============================================= */
+.info-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Puan kartları kapsayıcısı */
+.points-table {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Her bir puan kartı */
+.point-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    flex: 1;
+    min-width: 140px;
+    transition: transform var(--transition-speed);
+    border: 2px solid transparent;
+}
+
+/* Puan kartına gelindiğinde büyüme efekti */
+.point-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Plastik puan kartı rengi */
+.point-card-plastik {
+    background: linear-gradient(135deg, #e8e4d8, #d9d4c5);
+    border-color: #c9c3b3;
+}
+
+/* Cam puan kartı rengi */
+.point-card-cam {
+    background: linear-gradient(135deg, #dce8d4, #c5d9b8);
+    border-color: #b3cc9f;
+}
+
+/* Pil puan kartı rengi */
+.point-card-pil {
+    background: linear-gradient(135deg, #f0e6c8, #e6d5a0);
+    border-color: #d4c48e;
+}
+
+/* Kağıt puan kartı rengi */
+.point-card-kagit {
+    background: linear-gradient(135deg, #f0e8d8, #e6d8c0);
+    border-color: #d4c4a8;
+}
+
+/* Metal puan kartı rengi */
+.point-card-metal {
+    background: linear-gradient(135deg, #ddd8cc, #ccc6b5);
+    border-color: #bbb5a3;
+}
+
+/* Puan kartı ikon büyüklüğü */
+.point-card-icon {
+    font-size: 2rem;
+}
+
+/* Puan kartı tür adı */
+.point-card-type {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+}
+
+/* Puan kartı değer metni */
+.point-card-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.7);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ============================================= */
+/* Atık listesi bölümü stilleri                   */
+/* ============================================= */
+.list-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Atık listesi - sırasız liste */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Her bir atık satırı (li elemanı) */
+.task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--linen-white), var(--warm-beige));
+    border-radius: var(--border-radius-small);
+    border-left: 4px solid var(--olive-green);
+    box-shadow: var(--shadow-light);
+    animation: kayma-animasyonu 0.4s ease-out;
+    gap: 10px;
+}
+
+/* Yeni eklenen atığın kayma animasyonu */
+@keyframes kayma-animasyonu {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Atık bilgi metni */
+.task-text {
+    flex: 1;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Kanıt fotoğrafı thumbnail */
+.atik-foto-thumbnail {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid var(--olive-green);
+    margin-right: 10px;
+}
+
+/* Puan etiketi */
+.puan-badge {
+    background: linear-gradient(135deg, var(--olive-green), var(--moss-green));
+    color: var(--text-white);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Sil butonu stili */
+.delete-btn {
+    padding: 6px 14px;
+    background: linear-gradient(135deg, var(--danger-color), #8a3520);
+    color: var(--text-white);
+    border: none;
+    border-radius: var(--border-radius-small);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    white-space: nowrap;
+}
+
+/* Sil butonuna gelindiğinde efekt */
+.delete-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 2px 8px rgba(160, 66, 42, 0.4);
+}
+
+/* Boş liste mesajı */
+.empty-message {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1rem;
+    padding: 30px;
+    font-style: italic;
+}
+
+/* ============================================= */
+/* KARBON AYAK İZİ HESAPLAYICISI stilleri          */
+/* ============================================= */
+.karbon-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Karbon formu düzeni */
+.karbon-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Her karbon grubu (Ulaşım, Enerji, Beslenme) */
+.karbon-group {
+    background: var(--warm-beige);
+    border-radius: var(--border-radius-small);
+    padding: 20px;
+    border: 1px solid rgba(106, 127, 58, 0.12);
+}
+
+/* Karbon grup başlığı */
+.karbon-group-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+/* Her karbon input alanı */
+.karbon-field {
+    margin-bottom: 12px;
+}
+
+.karbon-field:last-child {
+    margin-bottom: 0;
+}
+
+/* Karbon hesapla butonu */
+.karbon-btn {
+    align-self: flex-start;
+    background: linear-gradient(135deg, var(--earth-brown), #5a4430);
+}
+
+/* Karbon sonuç alanı */
+.karbon-sonuc {
+    margin-top: 25px;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    border-radius: var(--border-radius);
+    text-align: center;
+    color: var(--text-white);
+    animation: kayma-animasyonu 0.5s ease-out;
+}
+
+/* Sonuç başlık */
+.karbon-sonuc-baslik {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+/* Sonuç değeri */
+.karbon-sonuc-deger {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Sonuç birimi */
+.karbon-sonuc-birim {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+/* Sonuç yorumu */
+.karbon-sonuc-yorum {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Sonuç ipucu */
+.karbon-sonuc-ipucu {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* ============================================= */
+/* ATIK REHBERİ ve AYRIŞTIRMA SÖZLÜĞÜ stilleri    */
+/* ============================================= */
+.rehber-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Arama çubuğu alanı */
+.arama-alani {
+    margin-bottom: 20px;
+}
+
+/* Arama input özel stili */
+.arama-input {
+    font-size: 1.05rem;
+    padding: 14px 20px;
+    border: 2px solid var(--olive-green);
+    background: var(--linen-white);
+}
+
+/* Rehber tablo kapsayıcısı - yatay kaydırma */
+.rehber-tablo-container {
+    overflow-x: auto;
+}
+
+/* Rehber tablosu */
+.rehber-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Tablo başlık hücreleri */
+.rehber-tablo thead th {
+    background: var(--primary-dark);
+    color: var(--text-white);
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tablo gövde hücreleri */
+.rehber-tablo tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0dbd0;
+    color: var(--text-color);
+}
+
+/* Satır hover efekti */
+.rehber-tablo tbody tr:hover {
+    background: rgba(106, 127, 58, 0.06);
+}
+
+/* Çift satırlar için zebra deseni */
+.rehber-tablo tbody tr:nth-child(even) {
+    background: var(--warm-beige);
+}
+
+/* Geri dönüştürülebilir durumu */
+.durum-evet {
+    color: var(--success-color);
+    font-weight: 700;
+}
+
+/* Geri dönüştürülemez durumu */
+.durum-hayir {
+    color: var(--danger-color);
+    font-weight: 700;
+}
+
+/* Özel kutu durumu */
+.durum-ozel {
+    color: var(--warning-color);
+    font-weight: 700;
+}
+
+/* Arama sonucu bulunamadı mesajı */
+.arama-sonuc-yok {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* ============================================= */
+/* BELEDİYE FORMU stilleri                        */
+/* ============================================= */
+.belediye-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+    margin-top: 30px;
+}
+
+/* Belediye formu düzeni */
+.belediye-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+/* ============================================= */
+/* UPCYCLING ATÖLYESİ stilleri                    */
+/* ============================================= */
+.upcycling-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Upcycling kartları ızgarası */
+.upcycling-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Her bir upcycling kartı */
+.upcycling-card {
+    flex: 1;
+    min-width: 260px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    border: 1px solid rgba(106, 127, 58, 0.15);
+    background: var(--linen-white);
+}
+
+/* Kart üzerine gelindiğinde */
+.upcycling-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-heavy);
+}
+
+/* Kart üst renkli başlık alanı */
+.upcycling-card-header {
+    padding: 30px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cam projesi başlık rengi */
+.upcycling-header-cam {
+    background: linear-gradient(135deg, #c5d9b8, #a8c895);
+}
+
+/* Kıyafet projesi başlık rengi */
+.upcycling-header-kiyafet {
+    background: linear-gradient(135deg, #d4c4a8, #bfae8c);
+}
+
+/* Palet projesi başlık rengi */
+.upcycling-header-palet {
+    background: linear-gradient(135deg, #c9b896, #b3a07a);
+}
+
+/* Plastik projesi başlık rengi */
+.upcycling-header-plastik {
+    background: linear-gradient(135deg, #b8ccb8, #9eb89e);
+}
+
+/* Kağıt projesi başlık rengi */
+.upcycling-header-kagit {
+    background: linear-gradient(135deg, #e6d8c0, #d4c4a8);
+}
+
+/* Kart emojisi */
+.upcycling-emoji {
+    font-size: 3.5rem;
+}
+
+/* Kart gövde alanı */
+.upcycling-card-body {
+    padding: 20px;
+}
+
+/* Kart başlığı */
+.upcycling-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+/* Malzeme listesi */
+.upcycling-card-malzeme {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+/* Adım listesi */
+.upcycling-adimlar {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+/* Her adım */
+.upcycling-adimlar li {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    padding-left: 18px;
+    position: relative;
+}
+
+/* Adım noktası */
+.upcycling-adimlar li::before {
+    content: '🍃';
+    position: absolute;
+    left: 0;
+    font-size: 0.7rem;
+}
+
+/* Zorluk etiketi */
+.upcycling-zorluk {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Kolay zorluk */
+.zorluk-kolay {
+    background: rgba(90, 110, 46, 0.15);
+    color: var(--success-color);
+}
+
+/* Orta zorluk */
+.zorluk-orta {
+    background: rgba(196, 155, 42, 0.15);
+    color: var(--secondary-dark);
+}
+
+/* ============================================= */
+/* ETKİNLİK TAKVİMİ stilleri                      */
+/* ============================================= */
+.etkinlik-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+}
+
+/* Etkinlik kartları ızgarası */
+.etkinlik-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Her bir etkinlik kartı */
+.etkinlik-card {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex: 1;
+    min-width: 260px;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--linen-white), var(--warm-beige));
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(106, 127, 58, 0.12);
+    transition: transform var(--transition-speed);
+}
+
+/* Etkinlik kartı hover */
+.etkinlik-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Tarih kutusu */
+.etkinlik-tarih {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--primary-dark);
+    color: var(--text-white);
+    padding: 12px 16px;
+    border-radius: var(--border-radius-small);
+    min-width: 60px;
+}
+
+/* Gün numarası */
+.etkinlik-gun {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* Ay kısaltması */
+.etkinlik-ay {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+/* Etkinlik bilgi alanı */
+.etkinlik-bilgi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Etkinlik başlığı */
+.etkinlik-baslik {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* Etkinlik yer ve saat */
+.etkinlik-yer,
+.etkinlik-saat {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Etkinlik durum etiketi */
+.etkinlik-etiket {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+}
+
+/* Katılıma açık */
+.etiket-acik {
+    background: rgba(90, 110, 46, 0.15);
+    color: var(--success-color);
+}
+
+/* Yaklaşan */
+.etiket-yaklasan {
+    background: rgba(196, 155, 42, 0.15);
+    color: var(--secondary-dark);
+}
+
+/* ============================================= */
+/* EŞYA TAKAS PANOSU stilleri                     */
+/* ============================================= */
+.takas-section {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid rgba(106, 127, 58, 0.1);
+    margin-top: 30px;
+}
+
+/* Takas formu düzeni */
+.takas-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 2px dashed #d4cebf;
+}
+
+/* Takas panosu kapsayıcısı */
+.takas-panosu {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Her bir takas ilanı */
+.takas-ilan {
+    flex: 1;
+    min-width: 220px;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--linen-white), var(--warm-beige));
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(106, 127, 58, 0.12);
+    transition: transform var(--transition-speed);
+    animation: kayma-animasyonu 0.4s ease-out;
+}
+
+/* İlan hover efekti */
+.takas-ilan:hover {
+    transform: translateY(-3px);
+}
+
+/* İlan üst kısım (kategori + durum) */
+.takas-ilan-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* İlan kategorisi */
+.takas-ilan-kategori {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* İlan durumu */
+.takas-ilan-durum {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Ücretsiz durumu */
+.durum-ucretsiz {
+    background: rgba(90, 110, 46, 0.15);
+    color: var(--success-color);
+}
+
+/* Takas durumu */
+.durum-takas {
+    background: rgba(196, 155, 42, 0.15);
+    color: var(--secondary-dark);
+}
+
+/* İlan başlığı */
+.takas-ilan-baslik {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+/* İlan tarih bilgisi */
+.takas-ilan-tarih {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* ============================================= */
+/* Gizleme yardımcı sınıfı                       */
+/* ============================================= */
+.gizli {
+    display: none;
+}
+
+/* ============================================= */
+/* Uyarı mesajı (hata durumlarında)               */
+/* ============================================= */
+.uyari-mesaji {
+    background: linear-gradient(135deg, var(--danger-color), #8a3520);
+    color: var(--text-white);
+    padding: 12px 20px;
+    border-radius: var(--border-radius-small);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    animation: sallama-animasyonu 0.5s ease;
+    margin-bottom: 10px;
+}
+
+/* Uyarı mesajı sallanma animasyonu */
+@keyframes sallama-animasyonu {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-8px);
+    }
+    40% {
+        transform: translateX(8px);
+    }
+    60% {
+        transform: translateX(-5px);
+    }
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Başarı mesajı stili */
+.basari-mesaji {
+    background: linear-gradient(135deg, var(--success-color), #3e5220);
+    color: var(--text-white);
+    padding: 12px 20px;
+    border-radius: var(--border-radius-small);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    animation: kayma-animasyonu 0.4s ease-out;
+    margin-bottom: 10px;
+}
+
+/* ============================================= */
+/* Alt bilgi (footer) stilleri                    */
+/* ============================================= */
+.site-footer {
+    background: var(--primary-dark);
+    color: var(--text-white);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    opacity: 0.9;
+}
+
+/* ============================================= */
+/* Duyarlı (responsive) tasarım ayarları          */
+/* Ekran genişliği 768 pikselden küçük olunca     */
+/* ============================================= */
+@media (max-width: 768px) {
+    /* Header dikey yerleşime geçiyor */
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-area {
+        flex-direction: column;
+    }
+
+    .logo-text h1 {
+        font-size: 1.2rem;
+    }
+
+    /* Tab butonları küçük ekranda kaydırılabilir */
+    .tab-btn {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+    }
+
+    /* Form elemanları dikey sıralanıyor */
+    .waste-form,
+    .belediye-form,
+    .takas-form {
+        flex-direction: column;
+    }
+
+    .form-group {
+        min-width: 100%;
+    }
+
+    /* Puan kartları dikey */
+    .points-table,
+    .badge-container,
+    .etkinlik-grid,
+    .upcycling-grid,
+    .takas-panosu {
+        flex-direction: column;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+
+    /* Karbon hesapla butonu genişlik */
+    .karbon-btn {
+        align-self: stretch;
+    }
+}
+
+/* ============================================= */
+/* GİRİŞ EKRANI VE ORGANİK TEMA EKLENTİLERİ       */
+/* ============================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(43, 58, 22, 0.85); /* Koyu yeşil transparan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--card-background), var(--linen-white));
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    border: 4px solid var(--olive-green);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-content::before {
+    content: '🌲';
+    position: absolute;
+    top: -20px; right: -20px;
+    font-size: 6rem;
+    opacity: 0.1;
+    transform: rotate(15deg);
+}
+
+.modal-logo {
+    font-size: 4rem;
+    display: inline-block;
+    margin-bottom: 15px;
+    animation: dondurme-animasyonu 8s linear infinite;
+}
+
+/* Arka Plan Dekorasyonları (Hareketli Işıklar ve Yapraklar) */
+.bg-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -2;
+    opacity: 0.55;
+    animation: blob-float 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.blob-1 {
+    top: -10%; left: -10%; width: 50vw; height: 50vw;
+    background: rgba(106, 127, 58, 0.25); /* Zeytin Yeşili */
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    bottom: -20%; right: -10%; width: 60vw; height: 60vw;
+    background: rgba(139, 131, 115, 0.25); /* Toprak rengi */
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    top: 40%; left: 50%; width: 40vw; height: 40vw;
+    background: rgba(196, 155, 42, 0.15); /* Sarımsı Doğa Tonu */
+    transform: translateX(-50%);
+    animation-delay: -10s;
+}
+
+@keyframes blob-float {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.1) translate(5%, 5%); }
+    100% { transform: scale(0.9) translate(-5%, -10%); }
+}
+
+.organic-decoration {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+    opacity: 0.15;
+}
+
+.left-branch {
+    top: 15%; left: -20px; font-size: 13rem; transform: rotate(25deg);
+    animation: ruzgar-sol 8s ease-in-out infinite alternate;
+}
+
+.right-branch {
+    bottom: 5%; right: -20px; font-size: 15rem; transform: rotate(-15deg);
+    animation: ruzgar-sag 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ruzgar-sol {
+    0% { transform: rotate(25deg); }
+    100% { transform: rotate(32deg); }
+}
+
+@keyframes ruzgar-sag {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(-22deg); }
+}
+
+/* Header alanında aktif kullanıcı gösterimi */
+.kullanici-bilgisi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.45);
+    padding: 8px 18px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.kullanici-avatar {
+    font-size: 1.5rem;
+}
+
+.kullanici-isim {
+    font-weight: 900;
+    font-size: 1.35rem;
+    color: #1e272e;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.9);
+}
+
+.cikis-btn {
+    background: rgba(214, 48, 49, 0.9);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background 0.3s;
+}
+
+.cikis-btn:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* Emojilere ve ikonlara güzelleştirici hover efekti */
+.badge-icon, .point-card-icon, .upcycling-emoji, .etkinlik-baslik {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+}
+
+.badge-icon:hover, .point-card-icon:hover, .upcycling-emoji:hover {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0px 4px 6px rgba(106, 127, 58, 0.4));
+}
+
+/* ============================================= */
+/* GLASSMORPHISM - Şeffaf ve Buzlu Cam Efekti      */
+/* Tüm kart ve menüler arkadaki blobları gösterir   */
+/* ============================================= */
+[class$="-section"], 
+.tab-navigation, 
+.karbon-group {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    background: var(--card-background) !important;
+}
+
+.karbon-sonuc {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    background: linear-gradient(135deg, rgba(58, 74, 28, 0.85), rgba(107, 127, 58, 0.85)) !important;
+}
+
+.site-header {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    /* Header arka planı daha açık ve ferah çimen yeşili tonlarında */
+    background: linear-gradient(135deg, rgba(145, 185, 75, 0.95), rgba(185, 215, 110, 0.95)) !important;
+}
+
+/* ============================================= */
+/* HARİTA VE KONUMLAR stilleri                    */
+/* ============================================= */
+.map-section {
+    margin-top: 30px;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    background: #eef2e6; /* Harita yüklenmezse diye arka plan */
+}
+
+.map-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.map-pin {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: #10ac84; /* Geri dönüşüm yeşili */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transform: translate(-50%, -50%); /* Merkezden hizalama */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+    border: 2px solid white;
+    z-index: 10;
+}
+
+.map-pin:hover {
+    transform: translate(-50%, -50%) scale(1.35);
+    z-index: 20;
+    background: #1dd1a1; /* Hoverda açık yeşil */
+}
+
+/* Tooltip (Fare ile üzerine gelince çıkan bilgi kutusu) */
+.map-pin::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Tooltip üçgeni (aşağı ok) */
+.map-pin::before {
+    content: '';
+    position: absolute;
+    bottom: 105%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.85) transparent transparent transparent;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.map-pin:hover::after,
+.map-pin:hover::before {
+    opacity: 1;
+}
+
+/* Gerçek Umuttepe Krokisi Yerleşimleri (Referans Görsele Göre) */
+.pin-muhendislik { top: 80%; left: 55%; }
+.pin-kutuphane { top: 60%; left: 45%; }
+.pin-fenedebiyat { top: 85%; left: 25%; }
+.pin-egitim { top: 60%; left: 80%; }
+.pin-iletisim { top: 25%; left: 65%; }
+.pin-kultur { top: 45%; left: 20%; }
+.pin-rektorluk { top: 40%; left: 45%; }
